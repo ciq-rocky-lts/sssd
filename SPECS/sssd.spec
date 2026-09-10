@@ -27,7 +27,7 @@
 
 Name: sssd
 Version: 2.9.6
-Release: 4.2.1%{?dist}
+Release: 4.2.2%{?dist}
 Summary: System Security Services Daemon
 License: GPLv3+
 URL: https://github.com/SSSD/sssd/
@@ -40,6 +40,10 @@ Patch0003: 0003-KCM-another-memory-leak-fixed.patch
 Patch0004: 0004-SYSDB-don-t-add-group-members-if-ignore_group_member.patch
 # https://github.com/sssd/sssd/commit/9939c39d1949fad48af2f0b43c788bad0809e310.patch
 Patch0005: CVE-2025-11561.patch 
+# CVE-2026-14474 — upstream backport
+Patch6: sssd-2.9.6-CVE-2026-14474.patch
+# CVE-2026-14476 — upstream backport
+Patch7: sssd-2.9.6-CVE-2026-14476.patch
 
 ### Dependencies ###
 
@@ -1089,6 +1093,10 @@ fi
 %systemd_postun_with_restart sssd.service
 
 %changelog
+* Tue Sep 08 2026 Jason Rodriguez <jrodriguez@ciq.com> - 2.9.6-4.2.2
+- Fix CVE-2026-14474
+- Fix CVE-2026-14476
+
 * Mon Mar 30 2026 Pratham Patel <ppatel@ciq.com> - 2.9.6-4.2.1
 - Remediate CVE-2025-11561
 
