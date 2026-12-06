@@ -27,7 +27,7 @@
 
 Name: sssd
 Version: 2.8.2
-Release: 4%{?dist}
+Release: 4.1%{?dist}
 Summary: System Security Services Daemon
 License: GPLv3+
 URL: https://github.com/SSSD/sssd/
@@ -41,6 +41,16 @@ Patch0004: 0004-watchdog-add-arm_watchdog-and-disarm_watchdog-calls.patch
 Patch0005: 0005-sbus-arm-watchdog-for-sbus_connect_init_send.patch
 Patch0006: 0006-sysdb-fix-string-comparison-when-checking-for-overri.patch
 Patch0060: 0060-CVE-2023-3758.patch
+# CVE-2026-14474 - Amazon Linux backport of upstream 5b2d97fc (see the commit message): https://github.com/SSSD/sssd/commit/5b2d97fc576e2eb987efd71c0f213bc961b41c4a.patch
+Patch61: sssd-2.8.2-CVE-2026-14474-certmap-digest-compare.patch
+# CVE-2026-14474 - Amazon Linux backport of upstream 32b72c7c (see the commit message): https://github.com/SSSD/sssd/commit/32b72c7c3303edb2bf55ae9a22e8db7855f3d7d1.patch
+Patch62: sssd-2.8.2-CVE-2026-14474-test-CA-openssl32.patch
+# CVE-2026-14474 - Amazon Linux backport of upstream ff8c1b19 (see the commit message): https://github.com/SSSD/sssd/commit/ff8c1b19bcdbf79b733b052a7d926bd920b1205d.patch
+Patch63: sssd-2.8.2-CVE-2026-14474.patch
+# CVE-2026-14476 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/sssd/-/raw/656a0ef127b68cf3669f01ad96bbc8295fd0558f/SOURCES/0004-gpo-reject-path-traversal-in-gPCFileSysPath.patch
+Patch64: sssd-2.8.2-CVE-2026-14476.patch
+# CVE-2025-11561
+Patch65: sssd-2.8.2-CVE-2025-11561.patch
 
 ### Dependencies ###
 
@@ -1066,6 +1076,11 @@ fi
 %systemd_postun_with_restart sssd.service
 
 %changelog
+* Tue Nov 24 2026 pmp <packager@ciq.com> - 2.8.2-4.1
+- Fix CVE-2026-14474
+- Fix CVE-2026-14476
+- Fix CVE-2025-11561
+
 * Mon Jul 29 2024 Pratham Patel <ppatel@ciq.com> - 2.8.2-4
 - Fix CVE-2023-3758
 
